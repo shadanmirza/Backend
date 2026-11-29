@@ -1,10 +1,12 @@
-import FaceExpression from "./features/Expression/components/FaceExpression";
+import { RouterProvider } from "react-router";
+import { router } from "./app.routes";
+import { AuthProvider } from "./features/auth/auth.context";
 
 function App() {
   return (
-    <main className="min-h-screen bg-gray-950 p-10 text-white">
-      <FaceExpression />
-    </main>
+    <AuthProvider>
+      <RouterProvider router={router}/>
+    </AuthProvider>
   );
 }
 
