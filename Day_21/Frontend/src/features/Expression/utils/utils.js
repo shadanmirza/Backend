@@ -13,16 +13,14 @@ function detectExpression(categories) {
     names.reduce((sum, name) => sum + (scores[name] ?? 0), 0) / names.length;
   const smile = average("mouthSmileLeft", "mouthSmileRight");
   const frown = average("mouthFrownLeft", "mouthFrownRight");
-  const browDown = average("browDownLeft", "browDownRight");
   const eyeWide = average("eyeWideLeft", "eyeWideRight");
   const jawOpen = scores.jawOpen ?? 0;
   const browInnerUp = scores.browInnerUp ?? 0;
 
-  if (jawOpen > 0.025 && eyeWide > 0.01) return "Surprised";
-  if (smile > 0.35) return "Happy / Smiling";
-  if (browDown > 0.2 && frown > 0.075) return "Possibly Angry";
-  if (frown > 0.15 && browInnerUp > 0.05) return "Possibly Sad";
-  return "Neutral / Unclear";
+  if (jawOpen > 0.025 && eyeWide > 0.01) return "surprised";
+  if (smile > 0.25) return "happy";
+  if (frown > 0.15 && browInnerUp > 0.05) return "sad";
+  return null;
 }
 
 export function startDetection({
@@ -32,12 +30,14 @@ export function startDetection({
   setExpression,
   setError,
   setIsEnabled,
+  onExpressionDetected,
 }) {
   let landmarker;
   let stream;
   let animationId;
   let lastVideoTime = -1;
   let lastUiUpdate = 0;
+  let detectionPending = false;
 
   const cleanup = () => {
     cancelled.current = true;
@@ -59,8 +59,29 @@ export function startDetection({
         : "No face detected";
       const now = performance.now();
       if (now - lastUiUpdate > 150) {
-        setExpression(label);
+        setExpression(label || "Detecting...");
         lastUiUpdate = now;
+      }
+      if (label && onExpressionDetected && !detectionPending) {
+        detectionPending = true;
+        setStatus(`Finding a song for your ${label} mood...`);
+        Promise.resolve()
+          .then(() => onExpressionDetected(label))
+          .then(() => {
+            if (!cancelled.current) {
+              setStatus(`Camera stopped - ${label} mood detected.`);
+            }
+          })
+          .catch((err) => {
+            if (!cancelled.current) {
+              setError(err.message || "Unable to find a song for this mood.");
+              setStatus("Camera stopped");
+            }
+          })
+          .finally(() => {
+            if (!cancelled.current) setIsEnabled(false);
+          });
+        return;
       }
     }
     animationId = requestAnimationFrame(detectFrame);

@@ -1,12 +1,21 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { startDetection } from "../utils/utils";
+import { useSong } from "../../home/hooks/useSong";
 
 export default function FaceExpression() {
   const videoRef = useRef(null);
+  const { loading, handleGetSong } = useSong();
   const [isEnabled, setIsEnabled] = useState(false);
   const [expression, setExpression] = useState("Waiting...");
   const [status, setStatus] = useState("Camera is off");
   const [error, setError] = useState("");
+
+  const handleExpressionDetected = useCallback(
+    async (mood) => {
+      await handleGetSong({ mood });
+    },
+    [handleGetSong]
+  );
 
   useEffect(() => {
     if (!isEnabled) return;
@@ -19,8 +28,9 @@ export default function FaceExpression() {
       setExpression,
       setError,
       setIsEnabled,
+      onExpressionDetected: handleExpressionDetected,
     });
-  }, [isEnabled]);
+  }, [handleExpressionDetected, isEnabled]);
 
   const startCamera = () => {
     setError("");
@@ -44,7 +54,7 @@ export default function FaceExpression() {
         autoPlay
         playsInline
         muted
-        className="aspect-video w-full rounded-xl bg-black object-cover [transform:scaleX(-1)]"
+        className="aspect-video w-full rounded-xl bg-black object-cover transform-[scaleX(-1)]"
       />
 
       <div className="space-y-2">
@@ -56,9 +66,10 @@ export default function FaceExpression() {
       {!isEnabled ? (
         <button
           onClick={startCamera}
+          disabled={loading}
           className="w-full rounded-lg bg-blue-600 px-4 py-3 text-white"
         >
-          Start Camera
+          {loading ? "Finding a song..." : "Start Camera"}
         </button>
       ) : (
         <button
