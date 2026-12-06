@@ -1,5 +1,6 @@
-import userModel from "../models/user.model";
+import userModel from "../models/user.model.js";
 import jwt from "jsonwebtoken";
+import { sendEmail } from "../services/mail.service.js";
 
 export async function register(req, res) {
   try {
@@ -19,20 +20,20 @@ export async function register(req, res) {
     // Create user (password is hashed automatically by the pre-save hook)
     const user = await userModel.create({ username, email, password });
 
-    // Generate JWT token
-    const token = jwt.sign(
-      { userId: user._id },
-      process.env.JWT_SECRET,
-      { expiresIn: "7d" }
-    );
+    await sendEmail({
+      to: email,
+      subject: "Welcome to Our App!",
+      html: `<h1>Welcome, ${username}!</h1><p>Thank you for registering.</p>`,
+      text: `Welcome, ${username}! Thank you for registering.`,
+    });
+
 
     // Return success response (password is excluded by toJSON transform)
     res.status(201).json({
       message: "User registered successfully",
-      user,
-      token,
+      user
     });
-  } catch (error) {
+  } catch (error) { 
     res.status(500).json({
       message: "Registration failed",
       error: error.message,
