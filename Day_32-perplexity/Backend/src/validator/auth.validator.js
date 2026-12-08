@@ -36,4 +36,39 @@ export const registerValidator = [
   validate
 ];
 
+export const loginValidator = [
+  body("identifier")
+    .optional()
+    .trim()
+    .notEmpty()
+    .withMessage("Username or email cannot be empty"),
 
+  body("email")
+    .optional()
+    .trim()
+    .isEmail()
+    .withMessage("Please enter a valid email")
+    .normalizeEmail(),
+
+  body("username")
+    .optional()
+    .trim()
+    .isLength({ min: 3, max: 30 })
+    .withMessage("Username must be between 3 and 30 characters"),
+
+  body("password")
+    .trim()
+    .notEmpty()
+    .withMessage("Password is required"),
+
+  body()
+    .custom((value, { req }) => {
+      const { identifier, email, username } = req.body;
+      if (!identifier?.trim() && !email?.trim() && !username?.trim()) {
+        throw new Error("Username or email is required");
+      }
+      return true;
+    }),
+    
+  validate
+];
