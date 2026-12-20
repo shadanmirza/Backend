@@ -20,13 +20,13 @@ export default function ChatSidebar({
       <div className="mt-5 min-h-0 flex-1">
         <p className="px-2 text-xs font-medium text-slate-400">Sessions</p>
         <div className="mt-1 max-h-36 space-y-0.5 overflow-y-auto">
-          {chats.map((chat) => (
+          {Object.values(chats || {}).map((chat) => (
             <button
               type="button"
-              key={chat._id}
-              onClick={() => onSelectChat(chat._id)}
+              key={chat.id}
+              onClick={() => onSelectChat(chat.id)}
               className={`w-full truncate rounded-md px-2 py-2 text-left text-xs transition ${
-                activeChatId === chat._id
+                activeChatId === chat.id
                   ? "bg-[#19253a] text-white"
                   : "text-slate-500 hover:bg-[#121d2e] hover:text-slate-300"
               }`}
@@ -34,7 +34,7 @@ export default function ChatSidebar({
               {chat.title || "New chat"}
             </button>
           ))}
-          {chats.length === 0 && (
+          {Object.values(chats || {}).length === 0 && (
             <p className="px-2 py-2 text-xs text-slate-600">No recent sessions</p>
           )}
         </div>

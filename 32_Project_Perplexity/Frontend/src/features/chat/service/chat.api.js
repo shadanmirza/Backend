@@ -19,3 +19,8 @@ export async function sendMessage({ message, chatId }) {
   const response = await api.post("/message", { message, chatId });
   return response.data;
 }
+
+export async function deleteChat(chatId) {
+  const response = await api.delete(`/delete/${chatId}`)
+  return response.data
+}
