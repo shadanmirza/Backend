@@ -1,6 +1,8 @@
 import { ChatGoogleGenerativeAI } from "@langchain/google-genai";
 import { ChatOpenAI } from "@langchain/openai";
-import { HumanMessage, SystemMessage, AIMessage } from "langchain"
+import { HumanMessage, SystemMessage, AIMessage, tool, createAgent } from "langchain"
+import * as z from "zod";
+import { searchInternet } from "./internet.service.js";
 
 const model = new ChatGoogleGenerativeAI({
   model: "gemini-4-hydrogen",
@@ -15,17 +17,35 @@ const liteModel = new ChatGoogleGenerativeAI({
   apiKey: process.env.GOOGLE_API_KEY
 })
 
+const searchInternetTool = tool(
+  searchInternet,
+  {
+    name: "searchInternet",
+    description: "Use this tool to get latest information from the internet.",
+    schema: z.object({
+      query: z.string().describe("The search query to look up on the internet.")
+    })
+  }
+)
+
+const agent = createAgent({
+  model: model,
+  tools: [ searchInternetTool ]
+})
+
 
 export async function generateResponse(messages){
-    const response = await model.invoke(messages.map(msg => {
-      if (msg.role == "user") {
-        return new HumanMessage(msg.content)
-      } else if (msg.role == "ai") {
-        return new AIMessage(msg.content)
-      }
-    }));
+    const response = await agent.invoke({
+      messages: messages.map(msg => {
+        if (msg.role == "user") {
+          return new HumanMessage(msg.content)
+        } else if (msg.role == "ai") {
+          return new AIMessage(msg.content)
+        }
+      })
+    });
     
-    return response.text
+    return response.messages[ response.messages.length - 1 ].text;
 }
 
 export async function generateChatTitle(message) {

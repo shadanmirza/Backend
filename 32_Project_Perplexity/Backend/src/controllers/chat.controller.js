@@ -6,7 +6,6 @@ import { generateResponse, generateChatTitle } from "../services/ai.service.js"
 export async function chatController(req, res) {
     const { message, chatId } = req.body
 
-
     let title = null, chat = null;
 
     if(!chatId){
@@ -15,6 +14,17 @@ export async function chatController(req, res) {
         user: req.user.id,
         title: title
     })
+    } else {
+        chat = await chatModel.findOne({
+            _id: chatId,
+            user: req.user.id
+        })
+
+        if (!chat) {
+            return res.status(404).json({
+                message: "chat not found"
+            })
+        }
     }
 
     const effectiveChatId = chatId || chat._id;
@@ -30,7 +40,7 @@ export async function chatController(req, res) {
     const result = await generateResponse(messages)
 
     const ai_messages = await messageModel.create({
-        chat: chat._id || chatId,
+        chat: effectiveChatId,
         content: result,
         role: "ai",
     })
@@ -83,8 +93,8 @@ export async function getMessages(req, res) {
 export async function deleteChat(req, res) {
     const { chatId } = req.params;
 
-    const chat = await chatModel.findByIdAndDelete({
-        id: chatId,
+    const chat = await chatModel.findOneAndDelete({
+        _id: chatId,
         user: req.user.id
     })
 
