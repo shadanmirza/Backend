@@ -11,9 +11,13 @@ export const geminiModel = new ChatGoogle({
 
 export const nvidiaModel = new ChatOpenAI({
   model: "nvidia/nemotron-3.5-super-vl-120b-a12b",
-  apiKey: "nvapi-your-key-here", // avoid hardcoding real keys in Git
+  apiKey: config.NVIDIA_API_KEY,
   configuration: {
     baseURL: "https://integrate.api.nvidia.com/v1",
   },
 });
 
+export const cohereModel = new ChatCohere({
+    model: "command-a-03-2025",
+    apiKey: config.COHERE_API_KEY
+})
