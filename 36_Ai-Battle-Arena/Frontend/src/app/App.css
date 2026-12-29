@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  /* Code block palette (from Stitch DESIGN.md) */
+  --color-code-bg: #0f172a;
+  --color-on-code-bg: #e2e8f0;
+  --color-code-border: #1e293b;
+
+  /* Light laboratory slate & cobalt palette (from Stitch DESIGN.md) */
+  --color-light-primary: #0037b0;
+  --color-light-on-primary: #ffffff;
+  --color-light-primary-container: #1d4ed8;
+  --color-light-on-primary-container: #ffffff;
+
+  --color-light-secondary: #006c4a;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #82f5c1;
+  --color-light-on-secondary-container: #003825;
+
+  --color-light-tertiary: #7f2500;
+  --color-light-on-tertiary: #ffffff;
+  --color-light-tertiary-container: #a73400;
+  --color-light-on-tertiary-container: #ffffff;
+
+  --color-light-error: #ba1a1a;
+  --color-light-on-error: #ffffff;
+  --color-light-error-container: #ffdad6;
+  --color-light-on-error-container: #93000a;
+
+  --color-light-background: #faf8ff;
+  --color-light-on-background: #1a1b23;
+  --color-light-surface: #faf8ff;
+  --color-light-surface-dim: #d9d9e5;
+  --color-light-surface-bright: #faf8ff;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #f3f2fe;
+  --color-light-surface-container: #ededf9;
+  --color-light-surface-container-high: #e8e7f3;
+  --color-light-surface-container-highest: #e2e1ed;
+  --color-light-on-surface: #1a1b23;
+  --color-light-surface-variant: #e0e1f4;
+  --color-light-on-surface-variant: #434655;
+  --color-light-outline: #747686;
+  --color-light-outline-variant: #c4c5d7;
+
+  /* Typography */
+  --font-display: "Jost", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-headline: "Jost", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Instrument Sans", "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Source Code Pro", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing */
+  --spacing-gutter-xs: 0.25rem;
+  --spacing-gutter-sm: 0.5rem;
+  --spacing-gutter-md: 1rem;
+  --spacing-gutter-lg: 1.5rem;
+  --spacing-gutter-xl: 2rem;
+
+  /* Shape radii */
+  --radius-sm: 4px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+  --transition-duration-state-change: 100ms;
+  --transition-duration-surface-enter: 250ms;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+.font-title {
+  font-family: var(--font-title);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.font-label {
+  font-family: var(--font-label);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Type scale matching Stitch DESIGN.md */
+.text-display-lg {
+  font-size: 2.25rem;
+  line-height: 2.75rem;
+  letter-spacing: -0.03125rem;
+  font-weight: 700;
+}
+
+.text-headline-lg {
+  font-size: 1.5rem;
+  line-height: 2rem;
+  letter-spacing: -0.015625rem;
+  font-weight: 600;
+}
+
+.text-headline-md {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.00625rem;
+  font-weight: 600;
+}
+
+.text-title-md {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 600;
+}
+
+.text-body-lg {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.text-body-md {
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.text-label-lg {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: 0.00625rem;
+  font-weight: 600;
+}
+
+.text-label-md {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.015625rem;
+  font-weight: 600;
+}
+
+.text-label-sm {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.025rem;
+  font-weight: 600;
+}
+
+.text-mono-md {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.text-mono-sm {
+  font-size: 0.75rem;
+  line-height: 1.125rem;
+  font-weight: 500;
+}
