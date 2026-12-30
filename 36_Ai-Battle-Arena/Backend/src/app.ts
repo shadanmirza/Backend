@@ -13,7 +13,7 @@ app.get("/health", (req, res) => {
 })
 
 app.post("/use-graph",async (req, res) => {
-    const value = await useGraph("What is the best way to strat learning fast?")
+    const value = await useGraph("how to achive job in data analytics very soon")
     console.log(value)
 })
 
