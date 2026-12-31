@@ -21,9 +21,13 @@
     "@langchain/google": "^0.2.23",
     "@langchain/langgraph": "^1.8.2",
     "@langchain/openai": "^1.9.1",
+    "@types/cors": "^2.8.19",
+    "@types/morgan": "^1.9.10",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "langchain": "^1.6.14",
+    "morgan": "^1.12.1",
     "zod": "^4.6.7"
   }
 }

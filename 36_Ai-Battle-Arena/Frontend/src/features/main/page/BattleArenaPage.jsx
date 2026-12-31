@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { DEFAULT_BATTLE, EXAMPLE_BATTLES } from '../data/sampleBattles.js'
-import { hasLiveBackend, runBattleRequest } from '../services/battleApi.js'
+import { getData, hasLiveBackend } from '../services/battleApi.js'
 import { ArenaHeader } from '../ui/ArenaHeader.jsx'
 import { EmptyArenaState } from '../ui/EmptyArenaState.jsx'
 import { JudgeVerdictPanel } from '../ui/JudgeVerdictPanel.jsx'
@@ -59,17 +59,18 @@ export function BattleArenaPage() {
     setIsLoading(true)
 
     try {
-      const result = await runBattleRequest(problem)
-      const matched = EXAMPLE_BATTLES.find(
-        (item) => item.data.problem.trim().toLowerCase() === problem.trim().toLowerCase(),
-      )
-      setBattleData(result.data)
-      setSummaryLine(matched ? matched.summaryLine : '')
+      const result = await getData(problem)
+      // const matched = EXAMPLE_BATTLES.find(
+      //   (item) => item.data.problem.trim().toLowerCase() === problem.trim().toLowerCase(),
+      // )
+      setBattleData(result.data.data)
+      // setSummaryLine(matched ? matched.summaryLine : '')
       setBattleCount((prev) => prev + 1)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong while running the battle.')
     } finally {
       setIsLoading(false)
+      console.log(battleData)
     }
   }
 
